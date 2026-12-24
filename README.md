@@ -2,9 +2,8 @@
 
 [![Latest Version on Packagist][ico-version]][link-packagist]
 [![Software License][ico-license]][link-license]
-[![Build Status][ico-travis]][link-travis]
-[![Coverage Status][ico-scrutinizer]][link-scrutinizer]
-[![Quality Score][ico-code-quality]][link-code-quality]
+[![Build Status][ico-build]][link-build]
+[![Coverage Status][ico-coverage]][link-coverage]
 [![Total Downloads][ico-downloads]][link-downloads]
 
 An application structure for [Zapheus](https://github.com/zapheus/zapheus) framework.
@@ -17,7 +16,7 @@ Install `Skeleton` via [Composer](https://getcomposer.org/):
 $ composer create-project zapheus/skeleton:dev-master "acme"
 ```
 
-## Basic Usage
+## Basic usage
 
 ### Running the application
 
@@ -181,30 +180,26 @@ class DelegatesController
 
 ## Changelog
 
-Please see [CHANGELOG][link-changelog] for more information what has changed recently.
+Please see [CHANGELOG][link-changelog] for more recent changes and latest updates.
 
-## Testing
+## Contributing
 
-``` bash
-$ composer test
-```
+See [CONTRIBUTING][link-contributing] on how to contribute to the project.
 
 ## License
 
 The MIT License (MIT). Please see [LICENSE][link-license] for more information.
 
-[ico-code-quality]: https://img.shields.io/scrutinizer/g/zapheus/skeleton.svg?style=flat-square
+[ico-build]: https://img.shields.io/github/actions/workflow/status/zapheus/skeleton/build.yml?style=flat-square
+[ico-coverage]: https://img.shields.io/codecov/c/github/zapheus/skeleton?style=flat-square
 [ico-downloads]: https://img.shields.io/packagist/dt/zapheus/skeleton.svg?style=flat-square
 [ico-license]: https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square
-[ico-scrutinizer]: https://img.shields.io/scrutinizer/coverage/g/zapheus/skeleton.svg?style=flat-square
-[ico-travis]: https://img.shields.io/travis/zapheus/skeleton/master.svg?style=flat-square
 [ico-version]: https://img.shields.io/packagist/v/zapheus/skeleton.svg?style=flat-square
 
+[link-build]: https://github.com/zapheus/skeleton/actions
 [link-changelog]: https://github.com/zapheus/skeleton/blob/master/CHANGELOG.md
-[link-code-quality]: https://scrutinizer-ci.com/g/zapheus/skeleton
-[link-contributors]: https://github.com/zapheus/skeleton/contributors
+[link-contributing]: https://github.com/zapheus/skeleton/blob/master/CONTRIBUTING.md
+[link-coverage]: https://app.codecov.io/gh/zapheus/skeleton
 [link-downloads]: https://packagist.org/packages/zapheus/skeleton
 [link-license]: https://github.com/zapheus/skeleton/blob/master/LICENSE.md
 [link-packagist]: https://packagist.org/packages/zapheus/skeleton
-[link-scrutinizer]: https://scrutinizer-ci.com/g/zapheus/skeleton/code-structure
-[link-travis]: https://travis-ci.org/zapheus/skeleton
