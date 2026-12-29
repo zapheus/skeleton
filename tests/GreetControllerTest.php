@@ -20,7 +20,7 @@ class GreetControllerTest extends AbstractTestCase
 
         $response = $this->request('GET', '/');
 
-        $actual = $response->stream();
+        $actual = $response->getBody();
 
         $this->assertEquals($expect, $actual);
     }
@@ -36,7 +36,7 @@ class GreetControllerTest extends AbstractTestCase
 
         $response = $this->request('GET', '/scream');
 
-        $actual = $response->stream();
+        $actual = $response->getBody();
 
         $this->assertEquals($expect, $actual);
     }

@@ -4,7 +4,7 @@ namespace App;
 
 use App\Zapheus\BootstrapProvider;
 use LegacyPHPUnit\TestCase;
-use Zapheus\Http\Message\Request;
+use Zapheus\Http\Factory\Request as RequestFactory;
 
 /**
  * @package Zapheus
@@ -14,7 +14,7 @@ use Zapheus\Http\Message\Request;
 abstract class AbstractTestCase extends TestCase
 {
     /**
-     * @var \Zapheus\Application
+     * @var \Zapheus\Zapheus
      */
     protected $app;
 
@@ -27,7 +27,7 @@ abstract class AbstractTestCase extends TestCase
 
         $root = str_replace('tests', '', __DIR__);
 
-        $zapheus = new \Zapheus\Application;
+        $zapheus = new \Zapheus\Zapheus;
 
         $bootstrap = new BootstrapProvider($root);
 
@@ -40,13 +40,17 @@ abstract class AbstractTestCase extends TestCase
      * @param string $method
      * @param string $uri
      *
-     * @return \Zapheus\Http\ResponseInterface
+     * @return \Zapheus\Contract\Http\Message\Response
      */
     protected function request($method, $uri)
     {
         $server = $this->server($method, $uri);
 
-        $request = new Request($server, array());
+        $factory = new RequestFactory;
+
+        $factory->withServerParams($server);
+
+        $request = $factory->make();
 
         return $this->app->handle($request);
     }

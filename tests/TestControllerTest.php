@@ -20,7 +20,7 @@ class TestControllerTest extends AbstractTestCase
 
         $response = $this->request('GET', '/test');
 
-        $actual = $response->stream();
+        $actual = $response->getBody();
 
         $this->assertEquals($expect, $actual);
     }
