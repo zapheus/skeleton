@@ -21,9 +21,9 @@
   },
   "require-dev":
   {
+    "zapheus/slytherin-bridge": "dev-master",
     "phpunit/phpunit": "*",
-    "sanmai/phpunit-legacy-adapter": "*",
-    "zapheus/slytherin-bridge": "~0.1"
+    "sanmai/phpunit-legacy-adapter": "*"
   },
   "autoload":
   {
