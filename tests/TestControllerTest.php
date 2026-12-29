@@ -3,28 +3,25 @@
 namespace App;
 
 /**
- * Test Controller Test
- *
  * @package Zapheus
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
 class TestControllerTest extends AbstractTestCase
 {
     /**
-     * Tests TestController::greet.
-     *
      * @return void
      *
      * @runInSeparateProcess
      */
-    public function testGreetMethod()
+    public function test_passed_if_text_is_returned()
     {
-        $expected = 'Lorem ipsum dolor sit amet.';
+        $expect = 'Lorem ipsum dolor sit amet.';
 
         $response = $this->request('GET', '/test');
 
-        $result = (string) $response->stream();
+        $actual = $response->stream();
 
-        $this->assertEquals($expected, $result);
+        $this->assertEquals($expect, $actual);
     }
 }

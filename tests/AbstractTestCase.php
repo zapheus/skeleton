@@ -3,16 +3,15 @@
 namespace App;
 
 use App\Zapheus\BootstrapProvider;
-use App\Zapheus\SlytherinProvider;
+use LegacyPHPUnit\TestCase;
 use Zapheus\Http\Message\Request;
 
 /**
- * Abstract Test Case
- *
  * @package Zapheus
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
-abstract class AbstractTestCase extends \PHPUnit_Framework_TestCase
+abstract class AbstractTestCase extends TestCase
 {
     /**
      * @var \Zapheus\Application
@@ -20,11 +19,9 @@ abstract class AbstractTestCase extends \PHPUnit_Framework_TestCase
     protected $app;
 
     /**
-     * Sets up the application instance.
-     *
      * @return void
      */
-    public function setUp()
+    protected function doSetUp()
     {
         $_SERVER = $this->server('GET', '/');
 
@@ -40,8 +37,9 @@ abstract class AbstractTestCase extends \PHPUnit_Framework_TestCase
     /**
      * Creates a new request instance.
      *
-     * @param  string $method
-     * @param  string $uri
+     * @param string $method
+     * @param string $uri
+     *
      * @return \Zapheus\Http\ResponseInterface
      */
     protected function request($method, $uri)
@@ -56,8 +54,9 @@ abstract class AbstractTestCase extends \PHPUnit_Framework_TestCase
     /**
      * Returns an array for $_SERVER variables.
      *
-     * @param  string $method
-     * @param  string $uri
+     * @param string $method
+     * @param string $uri
+     *
      * @return string[]
      */
     protected function server($method, $uri)

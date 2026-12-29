@@ -3,46 +3,41 @@
 namespace App;
 
 /**
- * Greet Controller Test
- *
  * @package Zapheus
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
 class GreetControllerTest extends AbstractTestCase
 {
     /**
-     * Tests GreetController::greet.
-     *
      * @return void
      *
      * @runInSeparateProcess
      */
-    public function testGreetMethod()
+    public function test_passed_if_greeting_is_returned()
     {
-        $expected = (string) 'Greetings, Stranger!';
+        $expect = 'Greetings, Stranger!';
 
         $response = $this->request('GET', '/');
 
-        $result = (string) $response->stream();
+        $actual = $response->stream();
 
-        $this->assertEquals($expected, $result);
+        $this->assertEquals($expect, $actual);
     }
 
     /**
-     * Tests GreetController::scream.
-     *
      * @return void
      *
      * @runInSeparateProcess
      */
-    public function testScreamMethod()
+    public function test_passed_if_scream_is_returned()
     {
-        $expected = (string) 'GREETINGS, STRANGER!';
+        $expect = 'GREETINGS, STRANGER!';
 
         $response = $this->request('GET', '/scream');
 
-        $result = (string) $response->stream();
+        $actual = $response->stream();
 
-        $this->assertEquals($expected, $result);
+        $this->assertEquals($expect, $actual);
     }
 }
