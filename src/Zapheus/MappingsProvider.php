@@ -2,24 +2,24 @@
 
 namespace App\Zapheus;
 
-use Zapheus\Container\WritableInterface;
-use Zapheus\Provider\ProviderInterface;
+use Zapheus\Contract\Container\Writable;
+use Zapheus\Contract\Provider\Provider;
 
 /**
  * @package App
  *
  * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class MappingsProvider implements ProviderInterface
+class MappingsProvider implements Provider
 {
     /**
      * Registers the bindings in the container.
      *
-     * @param \Zapheus\Container\WritableInterface $container
+     * @param \Zapheus\Contract\Container\Writable $container
      *
-     * @return \Zapheus\Container\ContainerInterface
+     * @return \Zapheus\Contract\Container\Writable
      */
-    public function register(WritableInterface $container)
+    public function register(Writable $container)
     {
         // Define dependencies below using the $container->set() method.
         // Check line 67 of Zapheus\Container\Container for the snippet.

@@ -2,15 +2,15 @@
 
 namespace App\Zapheus;
 
-use Zapheus\Container\WritableInterface;
-use Zapheus\Provider\ProviderInterface;
+use Zapheus\Contract\Container\Writable;
+use Zapheus\Contract\Provider\Provider;
 
 /**
  * @package App
  *
  * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class FrameworkProvider implements ProviderInterface
+class FrameworkProvider implements Provider
 {
     /**
      * Class name of the bridge provider.
@@ -29,17 +29,17 @@ class FrameworkProvider implements ProviderInterface
     /**
      * Registers the bindings in the container.
      *
-     * @param \Zapheus\Container\WritableInterface $container
+     * @param \Zapheus\Contract\Container\Writable $container
      *
-     * @return \Zapheus\Container\ContainerInterface
+     * @return \Zapheus\Contract\Container\Writable
      */
-    public function register(WritableInterface $container)
+    public function register(Writable $container)
     {
-        $config = $container->get(ProviderInterface::CONFIG);
+        $config = $container->get(Provider::CONFIG);
 
         if (class_exists($this->provider) === true)
         {
-            $providers = $config->get($this->providers);
+            $providers = $config->get($this->providers, array());
 
             $provider = new $this->provider($providers);
 

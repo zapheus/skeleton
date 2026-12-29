@@ -2,32 +2,36 @@
 
 namespace App\Example;
 
-use Zapheus\Container\WritableInterface;
-use Zapheus\Provider\ProviderInterface;
+use Zapheus\Contract\Container\Writable;
+use Zapheus\Contract\Provider\Provider;
+use Zapheus\Renderer\RendererProvider;
 
 /**
  * @package App
  *
  * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class ExampleProvider implements ProviderInterface
+class ExampleProvider implements Provider
 {
     /**
      * Registers the bindings in the container.
      *
-     * @param \Zapheus\Container\WritableInterface $container
+     * @param \Zapheus\Contract\Container\Writable $container
      *
-     * @return \Zapheus\Container\ContainerInterface
+     * @return \Zapheus\Contract\Container\Writable
      */
-    public function register(WritableInterface $container)
+    public function register(Writable $container)
     {
-        $config = $container->get(ProviderInterface::CONFIG);
+        /** @var \Zapheus\Contract\Renderer\Renderer */
+        $renderer = $container->get(RendererProvider::RENDERER);
 
-        $templates = __DIR__ . DIRECTORY_SEPARATOR . 'Templates';
+        $greet = new GreetController($renderer);
 
-        $config->set('app.views.sample', $templates);
+        $test = new TestController($renderer);
 
-        $container->set(ProviderInterface::CONFIG, $config);
+        $container->set(get_class($greet), $greet);
+
+        $container->set(get_class($test), $test);
 
         $router = new RouteCollection;
 

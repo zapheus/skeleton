@@ -2,7 +2,7 @@
 
 namespace App\Example;
 
-use Zapheus\Renderer\RendererInterface;
+use Zapheus\Contract\Renderer\Renderer;
 
 /**
  * @package App
@@ -12,16 +12,16 @@ use Zapheus\Renderer\RendererInterface;
 class TestController
 {
     /**
-     * @var \Zapheus\Renderer\RendererInterface
+     * @var \Zapheus\Contract\Renderer\Renderer
      */
     protected $renderer;
 
     /**
      * Initializes the HTTP controller instance.
      *
-     * @param \Zapheus\Renderer\RendererInterface $renderer
+     * @param \Zapheus\Contract\Renderer\Renderer $renderer
      */
-    public function __construct(RendererInterface $renderer)
+    public function __construct(Renderer $renderer)
     {
         $this->renderer = $renderer;
     }
@@ -33,6 +33,6 @@ class TestController
      */
     public function greet()
     {
-        return $this->renderer->render('sample.test');
+        return $this->renderer->render('test');
     }
 }

@@ -2,8 +2,8 @@
 
 namespace App\Zapheus;
 
-use Zapheus\Container\WritableInterface;
-use Zapheus\Provider\ProviderInterface;
+use Zapheus\Contract\Container\Writable;
+use Zapheus\Contract\Provider\Provider;
 use Zapheus\Routing\Dispatcher;
 use Zapheus\Routing\Router;
 
@@ -12,12 +12,12 @@ use Zapheus\Routing\Router;
  *
  * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class DispatcherProvider implements ProviderInterface
+class DispatcherProvider implements Provider
 {
-    const DISPATCHER = 'Zapheus\Routing\DispatcherInterface';
+    const DISPATCHER = 'Zapheus\Contract\Routing\Dispatcher';
 
     /**
-     * An array of Zapheus\Routing\RouterInterface instances.
+     * An array of Zapheus\Contract\Routing\Router instances.
      *
      * @var string[]
      */
@@ -26,11 +26,11 @@ class DispatcherProvider implements ProviderInterface
     /**
      * Registers the bindings in the container.
      *
-     * @param \Zapheus\Container\WritableInterface $container
+     * @param \Zapheus\Contract\Container\Writable $container
      *
-     * @return \Zapheus\Container\ContainerInterface
+     * @return \Zapheus\Contract\Container\Writable
      */
-    public function register(WritableInterface $container)
+    public function register(Writable $container)
     {
         $routes = array();
 

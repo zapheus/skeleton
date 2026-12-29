@@ -2,16 +2,16 @@
 
 namespace App\Zapheus;
 
-use Zapheus\Container\WritableInterface;
-use Zapheus\Provider\Configuration;
-use Zapheus\Provider\ProviderInterface;
+use Zapheus\Contract\Container\Writable;
+use Zapheus\Contract\Provider\Provider;
+use Zapheus\Provider\Config;
 
 /**
  * @package App
  *
  * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class BootstrapProvider implements ProviderInterface
+class BootstrapProvider implements Provider
 {
     /**
      * Full path for the configuration directory.
@@ -45,15 +45,17 @@ class BootstrapProvider implements ProviderInterface
     /**
      * Registers the bindings in the container.
      *
-     * @param \Zapheus\Container\WritableInterface $container
+     * @param \Zapheus\Contract\Container\Writable $container
      *
-     * @return \Zapheus\Container\ContainerInterface
+     * @return \Zapheus\Contract\Container\Writable
      */
-    public function register(WritableInterface $container)
+    public function register(Writable $container)
     {
-        $config = new Configuration(array());
+        $config = new Config;
 
         $config->load($this->config);
+
+        $container->set(Provider::CONFIG, $config);
 
         $providers = $config->get('providers.zapheus');
 

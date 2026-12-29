@@ -11,7 +11,7 @@ $root = str_replace($search, '', __DIR__);
 require $root . 'vendor/autoload.php';
 
 // Creates a new Zapheus application
-$app = new Zapheus\Application;
+$app = new Zapheus\Zapheus;
 
 // Prepares the bootstrap provider object
 $app->add(new BootstrapProvider($root));
