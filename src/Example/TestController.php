@@ -5,10 +5,9 @@ namespace App\Example;
 use Zapheus\Renderer\RendererInterface;
 
 /**
- * Test Controller
- *
  * @package App
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
 class TestController
 {

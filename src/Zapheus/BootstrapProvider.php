@@ -7,10 +7,9 @@ use Zapheus\Provider\Configuration;
 use Zapheus\Provider\ProviderInterface;
 
 /**
- * Bootstrap Provider
- *
  * @package App
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
 class BootstrapProvider implements ProviderInterface
 {
@@ -46,18 +45,19 @@ class BootstrapProvider implements ProviderInterface
     /**
      * Registers the bindings in the container.
      *
-     * @param  \Zapheus\Container\WritableInterface $container
+     * @param \Zapheus\Container\WritableInterface $container
+     *
      * @return \Zapheus\Container\ContainerInterface
      */
     public function register(WritableInterface $container)
     {
         $config = new Configuration(array());
 
-        $config->load((string) $this->config);
+        $config->load($this->config);
 
         $providers = $config->get('providers.zapheus');
 
-        foreach ((array) $providers as $provider)
+        foreach ($providers as $provider)
         {
             $string = is_string($provider) === true;
 

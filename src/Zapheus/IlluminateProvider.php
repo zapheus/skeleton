@@ -3,10 +3,9 @@
 namespace App\Zapheus;
 
 /**
- * Illuminate Provider
- *
  * @package App
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
 class IlluminateProvider extends FrameworkProvider
 {

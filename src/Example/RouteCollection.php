@@ -5,10 +5,9 @@ namespace App\Example;
 use Zapheus\Routing\Router;
 
 /**
- * Route Collection
- *
  * @package App
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
 class RouteCollection extends Router
 {

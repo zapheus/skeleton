@@ -6,13 +6,11 @@ use Zapheus\Container\WritableInterface;
 use Zapheus\Provider\ProviderInterface;
 use Zapheus\Routing\Dispatcher;
 use Zapheus\Routing\Router;
-use Zapheus\Routing\DispatcherInterface;
 
 /**
- * Dispatcher Provider
- *
  * @package App
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
 class DispatcherProvider implements ProviderInterface
 {
@@ -28,23 +26,24 @@ class DispatcherProvider implements ProviderInterface
     /**
      * Registers the bindings in the container.
      *
-     * @param  \Zapheus\Container\WritableInterface $container
+     * @param \Zapheus\Container\WritableInterface $container
+     *
      * @return \Zapheus\Container\ContainerInterface
      */
     public function register(WritableInterface $container)
     {
         $routes = array();
 
-        foreach ((array) $this->routers as $router)
+        foreach ($this->routers as $router)
         {
-            $item = $container->get((string) $router);
+            $item = $container->get($router);
 
-            $current = (array) $item->routes();
+            $current = $item->routes();
 
             $routes = array_merge($routes, $current);
         }
 
-        $router = new Router((array) $routes);
+        $router = new Router($routes);
 
         $dispatcher = new Dispatcher($router);
 

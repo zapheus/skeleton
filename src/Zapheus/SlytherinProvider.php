@@ -3,10 +3,9 @@
 namespace App\Zapheus;
 
 /**
- * Slytherin Provider
- *
  * @package App
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
 class SlytherinProvider extends FrameworkProvider
 {

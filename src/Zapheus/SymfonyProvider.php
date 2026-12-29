@@ -3,10 +3,9 @@
 namespace App\Zapheus;
 
 /**
- * Symfony Provider
- *
  * @package App
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
 class SymfonyProvider extends FrameworkProvider
 {

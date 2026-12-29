@@ -6,10 +6,9 @@ use Zapheus\Container\WritableInterface;
 use Zapheus\Provider\ProviderInterface;
 
 /**
- * Framework Provider
- *
  * @package App
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
 class FrameworkProvider implements ProviderInterface
 {
@@ -30,7 +29,8 @@ class FrameworkProvider implements ProviderInterface
     /**
      * Registers the bindings in the container.
      *
-     * @param  \Zapheus\Container\WritableInterface $container
+     * @param \Zapheus\Container\WritableInterface $container
+     *
      * @return \Zapheus\Container\ContainerInterface
      */
     public function register(WritableInterface $container)
