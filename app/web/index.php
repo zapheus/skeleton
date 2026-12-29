@@ -17,4 +17,4 @@ $app = new Zapheus\Application;
 $app->add(new BootstrapProvider($root));
 
 // Then runs the Zapheus application
-echo (string) $app->run()->__toString();
+echo $app->run()->__toString();
