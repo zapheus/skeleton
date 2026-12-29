@@ -1,5 +1,7 @@
 <?php
 
+$root = dirname(dirname(__DIR__));
+
 /**
  * Configurations for your application.
  *
@@ -47,5 +49,5 @@ return array(
      *
      * @var string
      */
-    'views' => array(__DIR__ . '/../views'),
+    'views' => array($root . '/src/Example/Templates'),
 );

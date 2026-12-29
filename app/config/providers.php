@@ -6,6 +6,7 @@
  * @var array
  */
 return array(
+
     /**
      * Laravel Service Providers
      *
@@ -19,6 +20,13 @@ return array(
      * @var \Pimple\ServiceProviderInterface[]
      */
     'silex' => array(),
+
+    /**
+     * Slytherin Integrations
+     *
+     * @var \Rougin\Slytherin\Integration\IntegrationInterface[]
+     */
+    'slytherin' => array(),
 
     /**
      * Symfony Bundles
@@ -35,6 +43,7 @@ return array(
     'zapheus' => array(
         // Standalone Providers
         'Zapheus\Http\MessageProvider',
+        'Zapheus\Renderer\RendererProvider',
 
         // Application Providers
         'App\Example\ExampleProvider',
@@ -46,8 +55,6 @@ return array(
         'App\Zapheus\SilexProvider',
         'App\Zapheus\SlytherinProvider',
         'App\Zapheus\SymfonyProvider',
-
-        // Configuration-based Providers
-        'Zapheus\Renderer\RendererProvider',
     ),
+
 );
