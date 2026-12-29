@@ -52,7 +52,7 @@ return array(
 
             'root' => __DIR__ . '/../../storage/app/public',
 
-            'url' => (string) getenv('APP_URL') . '/storage',
+            'url' => getenv('APP_URL') . '/storage',
 
             'visibility' => 'public',
         ),
